@@ -1,16 +1,10 @@
 #!/bin/bash
 read -r -p "Backup period in minutes (1-59): " period
-if ! [[ "$period" =~ ^[1-9][0-9]?$ ]]
-then
-    echo "Invalid period"
-    exit 1
-fi
-
-if [ "$period" -gt 59 ]
-then
-    echo "Invalid period"
-    exit 1
-fi
+case "$period" in
+    [1-9]|[1-5][0-9]) ;;
+    *) echo "Invalid period"
+       exit 1 ;;
+esac
 
 if [ ! -f "$HOME/lx7/backup.sh" ]
 then
@@ -18,8 +12,7 @@ then
     exit 1
 fi
 
-old=$(LC_ALL=C crontab -l 2>&1)
-if [ $? -ne 0 ]
+if ! old=$(LC_ALL=C crontab -l 2>&1)
 then
     if echo "$old" | grep -q '^no crontab for '
     then
@@ -37,5 +30,8 @@ then
 fi
 
 line="*/$period * * * * /bin/bash \"\$HOME/lx7/backup.sh\""
-printf '%s\n%s\n' "$old" "$line" | crontab - || exit 1
+if ! printf '%s\n%s\n' "$old" "$line" | crontab -
+then
+    exit 1
+fi
 crontab -l

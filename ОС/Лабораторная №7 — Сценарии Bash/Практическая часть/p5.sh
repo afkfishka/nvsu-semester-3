@@ -1,9 +1,11 @@
 #!/bin/bash
 select month in Январь Февраль Март Апрель Май Июнь Июль Август Сентябрь Октябрь Ноябрь Декабрь
 do
-  case "$REPLY" in
-    2) echo 28 ;;
-    4|6|9|11) echo 30 ;;
+  case "$month" in
+    Февраль) echo 28 ;;
+    Апрель|Июнь|Сентябрь|Ноябрь) echo 30 ;;
+    "") echo "Выберите месяц из списка"
+        continue ;;
     *) echo 31 ;;
   esac
   break

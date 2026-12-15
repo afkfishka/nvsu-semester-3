@@ -7,4 +7,6 @@ else
     read -p "Введите a: " a
     read -p "Введите b: " b
 fi
-awk -v a="$a" -v b="$b" 'BEGIN { printf "Среднее арифметическое = %.2f\n", (a+b)/2 }'
+awk -v a="$a" -v b="$b" 'BEGIN {
+    printf "Среднее арифметическое = %.2f\n", (a + b) / 2
+}'

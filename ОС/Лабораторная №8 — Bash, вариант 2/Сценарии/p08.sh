@@ -1,8 +1,8 @@
 #!/bin/bash
 echo "Введите имена пользователей:"
 read -r names
-who > sessions.txt
+who | cut -d ' ' -f 1 | sort -u > sessions.txt
 for name in $names
 do
-  grep -w -- "$name" sessions.txt
+  grep -Fx -- "$name" sessions.txt
 done

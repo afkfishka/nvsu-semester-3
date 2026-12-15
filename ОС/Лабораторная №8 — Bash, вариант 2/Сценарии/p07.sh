@@ -1,4 +1,9 @@
 #!/bin/bash
+if [ ! -f "$1" ] || [ ! -f "$2" ]
+then
+  echo "Укажите два существующих файла"
+  exit 1
+fi
 first=$(wc -l < "$1")
 second=$(wc -l < "$2")
 if [ "$first" -lt "$second" ]

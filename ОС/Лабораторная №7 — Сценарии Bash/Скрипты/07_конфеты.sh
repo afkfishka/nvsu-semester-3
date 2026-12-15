@@ -5,4 +5,8 @@ if [ -n "$1" ]; then
 else
     read -p "Введите цену 1 кг конфет: " price
 fi
-awk -v price="$price" 'BEGIN { for (i=1; i<=10; i++) printf "%d кг = %.2f руб.\n", i, i*price }'
+awk -v price="$price" 'BEGIN {
+    for (i = 1; i <= 10; i++) {
+        printf "%d кг = %.2f руб.\n", i, i * price
+    }
+}'

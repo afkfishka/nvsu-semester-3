@@ -2,7 +2,11 @@
 mkdir -p "$HOME/scripts"
 for file in "$HOME"/*.sh
 do
-  [ -f "$file" ] || continue
-  cp "$file" "$HOME/scripts/"
-  chmod a+r "$HOME/scripts/$(basename "$file")"
+  if [ -f "$file" ]
+  then
+    if cp "$file" "$HOME/scripts/"
+    then
+      chmod a+r "$HOME/scripts/$(basename "$file")"
+    fi
+  fi
 done

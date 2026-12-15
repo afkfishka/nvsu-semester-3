@@ -5,4 +5,8 @@ if [ -n "$1" ]; then
 else
     read -p "Введите радиус R: " R
 fi
-awk -v r="$R" 'BEGIN { pi=atan2(0,-1); printf "Длина окружности L = %.2f\n", 2*pi*r; printf "Площадь круга S = %.2f\n", pi*r*r }'
+awk -v r="$R" 'BEGIN {
+    pi = 3.14159265358979
+    printf "Длина окружности L = %.2f\n", 2 * pi * r
+    printf "Площадь круга S = %.2f\n", pi * r * r
+}'

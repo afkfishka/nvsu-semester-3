@@ -1,5 +1,5 @@
 #!/bin/bash
-who > before.txt
+who | cut -d ' ' -f 1 | sort -u > before.txt
 echo "Ожидаю новых пользователей. Остановить: Ctrl+C"
 while true
 do
@@ -7,10 +7,10 @@ do
   who > now.txt
   while read -r user rest
   do
-    if ! grep -qw -- "$user" before.txt
+    if ! grep -Fxq -- "$user" before.txt
     then
       echo "$user $rest"
     fi
   done < now.txt
-  cp now.txt before.txt
+  cut -d ' ' -f 1 now.txt | sort -u > before.txt
 done
